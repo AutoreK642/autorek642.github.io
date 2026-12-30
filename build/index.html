@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head><!--head-->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Build your own oil and gas plant in the browser, with tags and alarms</title>
+<meta name="description" content="Drag wells, separators, tanks and compressors onto a sheet. They connect, get tag names and alarms, and start to run. Take the tag list with you for Ignition.">
+<link rel="canonical" href="https://autorek642.github.io/build/">
+<meta name="theme-color" content="#000000"><meta name="color-scheme" content="dark"><meta name="format-detection" content="telephone=no">
+<meta property="og:type" content="website"><meta property="og:url" content="https://autorek642.github.io/build/"><meta property="og:site_name" content="Sai Kiran Kilaru">
+<meta property="og:title" content="Build your own plant"><meta property="og:description" content="Drag wells, separators, tanks and compressors onto a sheet. They connect, get tag names and alarms, and start to run. Take the tag list with you for Ignition."><meta property="og:image" content="https://autorek642.github.io/build/preview.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="627"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="../icon-180.png">
+<meta name="sheet" content="7 OF 12">
+<link rel="stylesheet" href="../style.css?v=54c9c453"><link rel="stylesheet" href="../sheet.css?v=0b11def1"><link rel="stylesheet" href="../gallery.css?v=ecf7c03f"><link rel="stylesheet" href="../kit/kit.css?v=6ff808d2">
+<script src="../sheet.js?v=4a7d04cf" defer></script><script src="../kit/kit.js?v=dd9cae4f" defer></script><script src="../gallery.js?v=ee76d064" defer></script>
+<!--/head-->
+<link rel="stylesheet" href="build.css?v=f907b45c"><script src="../alarms/check.js?v=620571f5" defer></script><script src="build.js?v=ed7f45dc" defer></script>
+</head>
+<body>
+<!--bar-->
+<a class="skip" href="#main">Skip to the content</a>
+<header class="bar"><p class="where"><a class="me" href="../">Sai Kiran Kilaru</a><span class="crumb">Build your own plant</span></p><p></p><p class="right"><a class="talk rec" href="../#record">Record</a><a class="talk" href="../#contact">Contact</a><a class="talk menu" href="#menu">Menu</a></p></header>
+<dialog id="menu" aria-label="Menu"><header><p><b>Sai Kiran Kilaru</b><span>Ignition Core certified SCADA engineer</span></p><button class="shut" type="button">Close</button></header><div class="cols"><div class="col"><p class="mhd">The plant</p><ul><li><a href="../#running"><b>A gas plant, live</b><span>Open any instrument.</span></a></li><li><a href="../#shutdown"><b>Shut it down</b><span>One push, eleven seconds.</span></a></li><li><a href="../#before"><b>Old screen, new screen</b><span>Find the tank that is wrong.</span></a></li><li><a href="../#record"><b>My record</b><span>Ignition Core certified, six sites.</span></a></li><li><a href="../?tour"><b>The 30-second tour</b><span>Sit back and watch.</span></a></li><li><a href="../#contact"><b>Contact</b><span>Hand over to me.</span></a></li></ul></div><div class="col"><p class="mhd">To play</p><ul><li><a href="../route/"><b>From the well to the truck</b><span>Close a well and see who feels it.</span></a></li><li><a href="../rooms/"><b>One plant, a hundred years</b><span>The same upset in five control rooms.</span></a></li><li><a href="../daily/"><b>First Out Daily</b><span>Which alarm started it? A new puzzle every day.</span></a></li><li><a href="../build/" aria-current="page"><b>Build your own plant</b><span>Drag it together. It starts to run.</span></a></li></ul></div><div class="col"><p class="mhd">For your work</p><ul><li><a href="../loud/"><b>How loud is your screen?</b><span>Drop in a screenshot and see it in gray.</span></a></li><li><a href="../alarms/"><b>Alarm check</b><span>Drop in an Ignition tag export and get a report.</span></a></li><li><a href="../tools/loop/"><b>Loop check sheet</b><span>4 to 20 mA with all points, ready to print.</span></a></li><li><a href="../tools/bytes/"><b>Register decoder</b><span>Four bytes in, every word order out.</span></a></li><li><a href="../tools/flow/"><b>Gas flow calculator</b><span>Orifice per AGA 3, gas per AGA 8.</span></a></li></ul></div><div class="col"><p class="mhd">Products</p><ul><li><a href="../framework/"><b>Midstream Framework</b><span>The SCADA that checks itself.</span></a></li><li><a href="../app/"><b>First Out</b><span>The plant on iPhone, iPad, Mac and Watch.</span></a></li></ul></div></div></dialog>
+<noscript><p style="padding:120px 24px 0;text-align:center">This page is drawn by your browser. Please switch on JavaScript.</p><style>#menu{display:block;position:static;height:auto}#menu .shut{display:none}</style></noscript>
+<!--/bar-->
+<main id="main">
+<h1 class="sr">Build your own plant</h1>
+<section class="shop" aria-label="Drawing sheet">
+  <svg id="sheet" tabindex="0" aria-label="The sheet with your plant"><defs><pattern id="dots" width="26" height="26" patternUnits="userSpaceOnUse"><circle cx="1.2" cy="1.2" r="1.1" fill="#1d1d1f"/></pattern></defs><rect id="paper" width="100%" height="100%" fill="url(#dots)"/><g id="all"><g id="pipes"></g><g id="nodes"></g><path id="rubber" fill="none"/></g></svg>
+  <div class="coach" role="status"><h2></h2><p></p></div>
+  <ol class="ring" aria-label="Active alarms"></ol>
+  <aside class="card" hidden></aside>
+  <div class="dock" role="toolbar" aria-label="Parts"></div>
+  <div class="tools"><button class="chip" id="eg">Example</button><button class="chip" id="clear">New sheet</button><button class="chip" id="share">Share</button><button class="chip" id="take">Download tags</button></div>
+</section>
+<a class="peek" href="#below">More below<svg viewBox="0 0 14 9" aria-hidden="true"><path d="M1 1.5l6 6 6-6"/></svg></a>
+<section class="say" id="below"><h2>That took you two&nbsp;minutes.</h2><p class="lead">Tags, alarms and screens that come out of one description: my Midstream Framework does that for whole plants, on Ignition, with your own&nbsp;controllers.</p><div class="act"><a class="pill" href="../#contact">Talk to me</a></div></section>
+<!--on-->
+<nav class="more" aria-label="Back to the plant"><div class="branch"><a class="conn g-build" href="../#change"><span class="say1"><small>BACK TO THE PLANT</small><b>Now change it.</b><span>Drag the transmitter to a pipe.</span></span><i class="art" aria-hidden="true"></i></a></div></nav>
+<!--/on-->
+<section class="text">
+  <h2>How it works</h2>
+  <ul><li>Drag a part onto the sheet, or tap it. It connects itself to what fits</li><li>Drag from one round end to another to connect them your way</li><li>Tap a part to see its values, to stop it or to remove it</li><li>What has nowhere to go piles up. That is where the alarms come from</li></ul>
+  <h2>What you can take with you</h2>
+  <p>"Download tags" saves a file with all devices, tags and alarms of your plant. Import it in the Designer of Ignition: Tag Browser, Import Tags. The tags are memory tags with the last values, so nothing has to be connected. "Share" copies a link that contains the whole plant.</p>
+  <p>The process is simplified and runs faster than real time. Don't size anything with&nbsp;it.</p>
+</section>
+</main>
+<!--foot-->
+<footer><div class="tblock" aria-hidden="true"><div class="tt"><small>TITLE</small><b>Build your own plant</b></div><div class="a"><small>DRAWN</small>S. K. KILARU</div><div><small>CHECKED</small>BY YOU</div><div><small>SCALE</small>NONE</div><div class="a z"><small>DWG NO.</small>SKK-007</div><div class="z"><small>SHEET</small>7 OF 12</div><div class="z"><small>REV</small>D, 30 DEC 26</div></div><p>No cookies, no tracking, no uploads. Everything on this page is worked out on your own device.</p><p>Ignition is a trademark of Inductive Automation, which is not affiliated with this site.</p></footer>
+<!--/foot-->
+</body>
+</html>
