@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head><!--head-->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Gas flow calculator: orifice meter per AGA 3 with AGA 8 gas properties</title>
+<meta name="description" content="Free gas flow calculator for orifice meters per AGA 3, with compressibility per AGA 8 DETAIL. Shows every step. Works offline.">
+<link rel="canonical" href="https://autorek642.github.io/tools/flow/">
+<meta name="theme-color" content="#000000"><meta name="color-scheme" content="dark"><meta name="format-detection" content="telephone=no">
+<meta property="og:type" content="website"><meta property="og:url" content="https://autorek642.github.io/tools/flow/"><meta property="og:site_name" content="Sai Kiran Kilaru">
+<meta property="og:title" content="Gas flow calculator"><meta property="og:description" content="Free gas flow calculator for orifice meters per AGA 3, with compressibility per AGA 8 DETAIL. Shows every step. Works offline."><meta property="og:image" content="https://autorek642.github.io/tools/flow/preview.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="627"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="../../icon-180.png">
+<meta name="sheet" content="10 OF 12">
+<link rel="stylesheet" href="../../style.css?v=54c9c453"><link rel="stylesheet" href="../../sheet.css?v=0b11def1"><link rel="stylesheet" href="../../gallery.css?v=ecf7c03f"><link rel="stylesheet" href="../../kit/kit.css?v=6ff808d2">
+<script src="../../sheet.js?v=4a7d04cf" defer></script><script src="../../kit/kit.js?v=dd9cae4f" defer></script><script src="../../gallery.js?v=ee76d064" defer></script>
+<!--/head-->
+<link rel="stylesheet" href="../tools.css?v=e81f280b"><script src="gasflow.js?v=4bcbeb46" defer></script><script src="flow.js?v=2b52b478" defer></script>
+</head>
+<body>
+<!--bar-->
+<a class="skip" href="#main">Skip to the content</a>
+<header class="bar"><p class="where"><a class="me" href="../../">Sai Kiran Kilaru</a><span class="crumb">Gas flow calculator</span></p><p></p><p class="right"><a class="talk rec" href="../../#record">Record</a><a class="talk" href="../../#contact">Contact</a><a class="talk menu" href="#menu">Menu</a></p></header>
+<dialog id="menu" aria-label="Menu"><header><p><b>Sai Kiran Kilaru</b><span>Ignition Core certified SCADA engineer</span></p><button class="shut" type="button">Close</button></header><div class="cols"><div class="col"><p class="mhd">The plant</p><ul><li><a href="../../#running"><b>A gas plant, live</b><span>Open any instrument.</span></a></li><li><a href="../../#shutdown"><b>Shut it down</b><span>One push, eleven seconds.</span></a></li><li><a href="../../#before"><b>Old screen, new screen</b><span>Find the tank that is wrong.</span></a></li><li><a href="../../#record"><b>My record</b><span>Ignition Core certified, six sites.</span></a></li><li><a href="../../?tour"><b>The 30-second tour</b><span>Sit back and watch.</span></a></li><li><a href="../../#contact"><b>Contact</b><span>Hand over to me.</span></a></li></ul></div><div class="col"><p class="mhd">To play</p><ul><li><a href="../../route/"><b>From the well to the truck</b><span>Close a well and see who feels it.</span></a></li><li><a href="../../rooms/"><b>One plant, a hundred years</b><span>The same upset in five control rooms.</span></a></li><li><a href="../../daily/"><b>First Out Daily</b><span>Which alarm started it? A new puzzle every day.</span></a></li><li><a href="../../build/"><b>Build your own plant</b><span>Drag it together. It starts to run.</span></a></li></ul></div><div class="col"><p class="mhd">For your work</p><ul><li><a href="../../loud/"><b>How loud is your screen?</b><span>Drop in a screenshot and see it in gray.</span></a></li><li><a href="../../alarms/"><b>Alarm check</b><span>Drop in an Ignition tag export and get a report.</span></a></li><li><a href="../../tools/loop/"><b>Loop check sheet</b><span>4 to 20 mA with all points, ready to print.</span></a></li><li><a href="../../tools/bytes/"><b>Register decoder</b><span>Four bytes in, every word order out.</span></a></li><li><a href="../../tools/flow/" aria-current="page"><b>Gas flow calculator</b><span>Orifice per AGA 3, gas per AGA 8.</span></a></li></ul></div><div class="col"><p class="mhd">Products</p><ul><li><a href="../../framework/"><b>Midstream Framework</b><span>The SCADA that checks itself.</span></a></li><li><a href="../../app/"><b>First Out</b><span>The plant on iPhone, iPad, Mac and Watch.</span></a></li></ul></div></div></dialog>
+<noscript><p style="padding:120px 24px 0;text-align:center">This page is drawn by your browser. Please switch on JavaScript.</p><style>#menu{display:block;position:static;height:auto}#menu .shut{display:none}</style></noscript>
+<!--/bar-->
+<main id="main">
+<section class="top"><h1>Gas flow&nbsp;calculator.</h1><p class="lead">Orifice meter per AGA&nbsp;3, gas per AGA&nbsp;8. Change a number and watch every&nbsp;step.</p></section>
+<section class="wide desk">
+  <form autocomplete="off">
+    <h2>What you read</h2>
+    <div class="fields">
+      <label>Differential pressure<span class="in"><input name="dp" inputmode="decimal" value="50"><span>inH2O</span></span></label>
+      <label>Static pressure<span class="in"><input name="p" inputmode="decimal" value="370"><span>psia</span></span></label>
+      <label>Flowing temperature<span class="in"><input name="t" inputmode="decimal" value="65"><span>°F</span></span></label>
+      <label>Static pressure is taken<span class="in"><select name="tap"><option value="up">upstream</option><option value="down">downstream</option></select></span></label>
+    </div>
+    <h2>The meter run</h2>
+    <div class="fields">
+      <label>Plate bore at 68 °F<span class="in"><input name="d" inputmode="decimal" value="4.000"><span>in</span></span></label>
+      <label>Pipe inside at 68 °F<span class="in"><input name="D" inputmode="decimal" value="8.071"><span>in</span></span></label>
+      <label>Plate<span class="in"><select name="plate"><option value="stainless">stainless steel</option><option value="monel">Monel</option><option value="carbon">carbon steel</option></select></span></label>
+      <label>Pipe<span class="in"><select name="pipe"><option value="carbon">carbon steel</option><option value="stainless">stainless steel</option></select></span></label>
+      <label>Contract pressure<span class="in"><input name="pb" inputmode="decimal" value="14.73"><span>psia</span></span></label>
+      <label>Contract temperature<span class="in"><input name="tb" inputmode="decimal" value="60"><span>°F</span></span></label>
+      <label>Isentropic exponent<span class="in"><input name="k" inputmode="decimal" value="1.3"></span></label>
+      <label>Viscosity<span class="in"><input name="mu" inputmode="decimal" value="0.0000069"><span>lb/ft·s</span></span></label>
+    </div>
+    <h2>The gas, in mol percent</h2>
+    <div class="row" style="justify-content:flex-start;margin-bottom:18px" id="kinds"></div>
+    <div class="fields comp" id="comp"></div>
+    <details class="rare"><summary>Rare components</summary><div class="fields comp" id="rare"></div></details>
+  </form>
+  <aside class="answer" aria-live="polite"><p class="v" id="q">-</p><p class="u">MSCFD</p><p class="hint" id="hint"></p><dl class="steps" id="steps"></dl></aside>
+</section>
+<!--on-->
+<nav class="more" aria-label="Back to the plant"><div class="branch"><a class="conn g-record" href="../../#record"><span class="say1"><small>BACK TO THE PLANT</small><b>Proven on site.</b><span>Ignition Core certified, six sites.</span></span><i class="art" aria-hidden="true"></i></a></div></nav>
+<!--/on-->
+<section class="text">
+  <h2>How it is worked out</h2>
+  <p>The density comes from the composition with the DETAIL method of AGA&nbsp;8, once at the meter and once at contract conditions. The discharge coefficient is found by repeating the calculation until it no longer changes, because it depends on the flow. The bores are corrected for the temperature of the steel.</p>
+  <h2>How it was checked</h2>
+  <ul><li>300 gas mixtures against the reference program of NIST: 4,500 values, none off by more than a millionth</li><li>400 meter runs against the discharge coefficient of ISO&nbsp;5167, which was developed independently: less than half a percent apart</li></ul>
+  <p>It is a tool for checking and learning, for flange taps and natural gas. Don't use it for custody transfer or billing before you have checked it yourself. A flow computer may use other constants for viscosity or steel, and then the last digits differ.</p>
+  <p>AGA is a trademark of the American Gas Association, which is not affiliated with this site.</p>
+</section>
+</main>
+<!--foot-->
+<footer><div class="tblock" aria-hidden="true"><div class="tt"><small>TITLE</small><b>Gas flow calculator</b></div><div class="a"><small>DRAWN</small>S. K. KILARU</div><div><small>CHECKED</small>BY YOU</div><div><small>SCALE</small>NONE</div><div class="a z"><small>DWG NO.</small>SKK-010</div><div class="z"><small>SHEET</small>10 OF 12</div><div class="z"><small>REV</small>D, 30 DEC 26</div></div><p>No cookies, no tracking, no uploads. Everything on this page is worked out on your own device.</p><p>Ignition is a trademark of Inductive Automation, which is not affiliated with this site.</p></footer>
+<!--/foot-->
+</body>
+</html>
