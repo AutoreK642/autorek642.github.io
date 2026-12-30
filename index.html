@@ -2,8 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Sai Kiran Kilaru, Ignition SCADA engineer</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no, viewport-fit=cover">
+<title>Sai Kiran Kilaru, Ignition Core certified SCADA engineer</title>
 <meta name="description" content="Ignition Core certified SCADA integrator for oil and gas. A gas plant runs in your browser here. You can shut it down.">
 <link rel="canonical" href="https://autorek642.github.io/">
 <meta name="theme-color" content="#000000">
@@ -19,15 +19,20 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="627">
 <meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Sai Kiran Kilaru","jobTitle":"Ignition SCADA engineer","url":"https://autorek642.github.io/","sameAs":["https://www.linkedin.com/in/saikirankilaru","https://github.com/AutoreK642"],"hasCredential":{"@type":"EducationalOccupationalCredential","name":"Ignition Core Certification","credentialCategory":"certification"},"knowsAbout":["Ignition by Inductive Automation","SCADA","Oil and gas","ISA-101","ISA-18.2"]}</script>
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="stylesheet" href="style.css">
-<script src="plant.js" defer></script>
-<script src="core.js" defer></script>
-<script src="stage.js" defer></script>
-<script src="face.js" defer></script>
-<script src="acts.js" defer></script>
+<link rel="stylesheet" href="style.css?v=54c9c453"><link rel="stylesheet" href="sheet.css?v=0b11def1">
+<link rel="stylesheet" href="gallery.css?v=ecf7c03f">
+<script src="plant.js?v=bf7f835c" defer></script>
+<script src="core.js?v=e9226670" defer></script>
+<script src="stage.js?v=6852164e" defer></script>
+<script src="face.js?v=c86097b3" defer></script>
+<script src="sheet.js?v=4a7d04cf" defer></script>
+<script src="acts.js?v=4e61997b" defer></script>
+<script src="tour.js?v=8a897703" defer></script>
+<script src="gallery.js?v=ee76d064" defer></script>
 </head>
 <body>
 <a class="skip" href="#plant">Skip to the content</a>
@@ -35,51 +40,97 @@
 <header class="bar">
   <p class="where"><a class="me" href="#top">Sai Kiran Kilaru</a><span class="trail" aria-hidden="true"></span></p>
   <p class="state" role="status"></p>
-  <p class="right"><time class="clock" aria-hidden="true"></time><a class="talk" href="#contact">Contact</a></p>
+  <p class="right"><time class="clock" aria-hidden="true"></time><a class="talk rec" href="#record">Record</a><a class="talk" href="#contact">Contact</a><a class="talk menu" href="#menu">Menu</a></p>
 </header>
-
-<nav class="rail" aria-label="Sections"></nav>
 
 <main>
 <section id="top" class="hero" data-name="Start">
-  <h1><span class="q">Gray when all is&nbsp;well.</span> <span>Color when it&nbsp;matters.</span></h1>
+  <div class="say0"><h1><span class="q">Gray when all is&nbsp;well.</span> <span class="c">Color when it&nbsp;matters.</span></h1>
   <p class="lead">I build Ignition SCADA systems for oil and gas, so operators see the one thing that needs&nbsp;them.</p>
-  <button class="start" type="button">
-    <svg viewBox="0 0 120 92" aria-hidden="true"><g class="v"><path class="stem" d="M60 56V32"/><path class="act" d="M46 12H74V32H46ZM46 22H74"/><path class="body" d="M36 44V68L84 44V68Z"/><circle class="body" cx="60" cy="56" r="6.4"/></g><text class="mxt" x="84" y="19">XV-0001</text><text class="mxt st" x="84" y="31">CLOSED</text></svg>
-    <span>Open the valve</span>
-  </button>
-  <svg class="feed" aria-hidden="true" preserveAspectRatio="none"><path class="dim"/><path class="flow" pathLength="1"/></svg>
+  <p class="go0"><button class="start pill" type="button"><svg class="vlv" viewBox="0 0 24 24" aria-hidden="true"><path class="gate" d="M12 14V7M8 7h8"/><path d="M3 9.5v9l18-9v9z"/></svg><span>Open the valve</span></button><button class="ghost" id="half" type="button" aria-label="I have only 30 seconds. Show me the short tour"><svg class="tmr" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle class="run" cx="12" cy="12" r="10" pathLength="1"/><path d="M9.8 8v8l6.4-4z"/></svg><span class="two"><span>I have only 30&nbsp;seconds</span><span>Show me the short&nbsp;tour</span></span></button></p></div>
+  <dl class="idp"><div class="idw who"><dt>Sai Kiran Kilaru</dt><dd>Ignition SCADA engineer</dd></div><div class="idw"><dt>Certified</dt><dd>Ignition Core</dd></div><div><dt><span class="lg">Oil and gas </span>sites</dt><dd>6</dd></div><div><dt>Critical defects <span class="lg">after acceptance</span></dt><dd>0</dd></div></dl>
+  <button class="xv" type="button" tabindex="-1" aria-hidden="true"><svg viewBox="0 0 92 92"><g class="v"><path class="stem" d="M46 62V34"/><path class="act" d="M30 12H62V34H30ZM30 23H62"/><path class="body" d="M20 48V76L72 48V76Z"/></g></svg><span class="tg"><b>XV-0001</b><i class="st">CLOSED</i></span></button>
 </section>
 
 <section id="plant" class="stage" data-name="The plant">
+  <i id="running" class="spot"></i>
   <div class="pin">
     <svg id="sheet" role="img" aria-label="Process drawing of the inlet of a gas plant with live values"><g id="cam"></g></svg>
     <svg id="hour" aria-hidden="true"><path class="sp"/><path class="leg"/><path class="pv"/><circle r="5"/></svg>
-    <div class="grip" role="slider" tabindex="0" aria-label="Setpoint of LIC-1020 in percent" aria-valuemin="0" aria-valuemax="100" aria-valuenow="48"><i>SP</i> <b>48.0</b></div>
+    <div class="grip" role="slider" tabindex="0" aria-label="Setpoint of LIC-1020 in percent" aria-valuemin="0" aria-valuemax="100" aria-valuenow="48"><i>SP</i> <b>48.0</b><u aria-hidden="true"></u></div>
     <button class="am" type="button" aria-label="LIC-1020 is in automatic. Switch to manual"></button>
     <div class="caps">
       <div class="cap line"><h2>A gas plant, running in your&nbsp;browser.</h2><p>Drawn from the data of my own Ignition project. Open any&nbsp;instrument.</p></div>
       <div class="cap line"><h2>Look for color. There is&nbsp;none.</h2><p>So the plant is fine, and you knew it in a second. That is the idea behind ANSI/ISA&#8209;101.</p></div>
       <div class="cap"><h2>Closer.</h2><p>One separator. Where its level is, where it should be, and what the valve does about it.</p></div>
-      <div class="cap"><h2>And closer.</h2><p>One loop with its last hour. Drag the dashed line, and the level&nbsp;follows.</p><p class="hint" data-auto="Time runs 90 times faster here. The A switches the loop to manual." data-manual="Manual now. The valve is in your hand, and nobody else looks after this level. Switch back, or explain it at the handover.">Time runs 90 times faster here. The A switches the loop to manual.</p></div>
+      <div class="cap"><h2>And closer.</h2><p>One loop with its last hour. <span class="todo1" data-auto="Drag SP up or down, and the level&nbsp;follows." data-manual="Drag OP up or down, and the valve&nbsp;follows.">Drag SP up or down, and the level&nbsp;follows.</span></p><p class="hint" data-auto="Time runs 90 times faster here. The A switches the loop to manual." data-manual="Manual now. The valve is in your hand, and nobody else looks after this level. Switch back, or explain it at the handover.">Time runs 90 times faster here. The A switches the loop to manual.</p></div>
     </div>
   </div>
 </section>
 
 <section id="shutdown" class="part show" data-name="Shut it down">
+  <div class="hold">
   <h2>Go on. Shut&nbsp;it&nbsp;down.</h2>
   <p class="lead">Lift the cover and push. Then look for&nbsp;color.</p>
   <div class="strip"></div>
+  </div>
+</section>
+
+<section id="three" class="part door" data-name="Three plants">
+  <div class="hold">
+  <h2>That was one plant. Here are&nbsp;three.</h2>
+  <p class="lead">Wells, gas plant and terminal on one pipe. Close a well on the left, and see who feels it on the&nbsp;right.</p>
+  <div class="branch"><!--to route--><a class="conn g-route huge" href="route/"><span class="say1"><small>TAKE THE ROUTE</small><b>From the well to the truck</b><span>Close a well and see who feels it.</span></span><i class="art" aria-hidden="true"></i></a><!--/to route--></div>
+  </div>
 </section>
 
 <section id="before" class="part show" data-name="Old and new">
-  <h2>You know this&nbsp;screen.</h2>
-  <p class="lead">One tank is wrong. Drag the line and find&nbsp;it.</p>
+  <div class="hold">
+  <div class="txt">
+    <h2>You know this&nbsp;screen.</h2>
+    <p class="lead">One tank is wrong. Drag the line and find&nbsp;it.</p>
+    <p class="note">Same plant, same tags, same minute. Rebuilding screens like the left one is what I&nbsp;do.</p>
+  </div>
   <div class="versus"><div class="new"></div><div class="old"></div><input type="range" min="0" max="100" value="100" step="0.1" aria-label="Line between the old and the new screen"><i class="edge" aria-hidden="true"></i></div>
-  <p class="note">Same plant, same tags, same minute. Rebuilding screens like the left one is what I&nbsp;do.</p>
+  </div>
+</section>
+
+<section id="record" class="part" data-name="My record">
+  <h2>Proven on&nbsp;site.</h2>
+  <p class="lead">Since 2024 I have built and commissioned Ignition screens for oil and gas, from the first drawing to the client's&nbsp;signature.</p>
+  <dl class="count">
+    <div><dt>Ignition certified</dt><dd>Core</dd></div>
+    <div><dt>oil and gas sites</dt><dd data-n="6">6</dd></div>
+    <div><dt>critical defects after site acceptance</dt><dd data-n="0">0</dd></div>
+    <div><dt>led together with clients</dt><dd>FAT, SAT</dd></div>
+  </dl>
+  <div class="act">
+    <a class="pill" href="https://www.linkedin.com/in/saikirankilaru" rel="me noopener">Write on LinkedIn</a>
+    <p class="note">New screens, a rebuild of old ones, or help before an acceptance&nbsp;test.</p>
+  </div>
+  <ul class="can">
+    <li><h3>Screens</h3><div><p>Perspective screens and pop-ups, built from P&amp;IDs or from the HMI you have today.</p></div><svg class="eg mxt" viewBox="0 0 84 46" aria-hidden="true"></svg></li>
+    <li><h3>Tags</h3><p>Tag structures from Studio 5000 exports, built in bulk and not typed one by one.</p><code>[Midstream]A100_Inlet/PIT_1011/PV</code></li>
+    <li><h3>Connections</h3><div><p>OPC UA and MQTT. Flow meters from Totalflow and Emerson ROC through Autosol ACM, with the TLP maps taken over from CygNet.</p></div><code>ns=1;s=[CGP_PLC01]A100/PIT_1011/PV<br>Good</code></li>
+    <li><h3>Alarms</h3><div><p>Alarm sets to ISA&#8209;18.2, with priorities that follow your safety requirements.</p></div><span class="four" aria-hidden="true"></span></li>
+    <li><h3>Tests</h3><div><p>Point to point, factory and site acceptance. I follow a fault into the ladder logic and solve it live, with your team.</p></div><code>4, 8, 12, 16, 20 mA<br>Pass</code></li>
+  </ul>
+  <ol class="path">
+    <li><span>2024 to now</span><p>Ignition SCADA integrator, PLC and HMI engineer<small>Accenture</small></p></li>
+    <li><span>2018 to 2022</span><p>B.Tech, Electronics and Instrumentation Engineering<small>VR Siddhartha Engineering College</small></p></li>
+  </ol>
+</section>
+
+<section id="years" class="part door" data-name="A hundred years">
+  <div class="hold">
+  <h2>One vessel, five control&nbsp;rooms.</h2>
+  <p class="lead">The same upset, from the handwheel to today. The liquid does not wait until you have found the&nbsp;valve.</p>
+  <div class="branch"><!--to rooms--><a class="conn g-rooms huge" href="rooms/"><span class="say1"><small>ENTER THE ROOMS</small><b>One plant, a hundred years</b><span>The same upset in five control rooms.</span></span><i class="art" aria-hidden="true"></i></a><!--/to rooms--></div>
+  </div>
 </section>
 
 <section id="change" class="part show" data-name="Change it">
+  <div class="hold">
   <h2>Now change&nbsp;it.</h2>
   <p class="lead">Drag the transmitter to a pipe. It connects itself and starts to&nbsp;read.</p>
   <div class="bench"></div>
@@ -87,10 +138,12 @@
     <button class="ghost" id="place" type="button">Place it for me</button>
     <p class="note" role="status">In my project an engineer does this in the browser, with a draft, a review and an undo.</p>
   </div>
+  </div>
 </section>
 
 <section id="check" class="part show" data-name="Loop check">
-  <h2>Go ahead,&nbsp;field.</h2>
+  <div class="hold">
+  <h2>Go&nbsp;ahead, field.</h2>
   <p class="lead">Turn the current and watch the other end. That is a loop&nbsp;check.</p>
   <div class="wire">
     <p class="field"><b>12.00</b> mA<small>Field</small></p>
@@ -98,13 +151,14 @@
     <div class="turn"><input type="range" min="3.2" max="20.8" value="12" step="0.01" aria-label="Current in milliamps"><ol aria-hidden="true"></ol></div>
     <p class="radio" role="status"></p>
   </div>
+  </div>
 </section>
 
 <section id="project" class="part" data-name="The project">
   <h2>The real&nbsp;one.</h2>
   <p class="lead">Cottonwood Gas Plant is my own demonstration project, built on Ignition Perspective. The process is simulated. Everything else is the real&nbsp;thing.</p>
   <dl class="count">
-    <div><dt>pages</dt><dd data-n="54">54</dd></div>
+    <div><dt>pages</dt><dd data-n="63">63</dd></div>
     <div><dt>devices</dt><dd data-n="441">441</dd></div>
     <div><dt>signals, each one tested</dt><dd data-n="491">491</dd></div>
     <div><dt>alarms with cause and response</dt><dd data-n="1050">1,050</dd></div>
@@ -113,47 +167,29 @@
     <a class="pill" id="live" href="#contact">Book a live demo</a>
     <p class="note" id="livenote">I sign in, and you tell me what to do with the plant.</p>
   </div>
+  <div class="branch first wide1"><!--to framework--><a class="conn g-framework" href="framework/"><span class="say1"><small>SEE THE PRODUCT</small><b>Midstream Framework</b><span>The SCADA that checks itself.</span></span><i class="art" aria-hidden="true"></i></a><!--/to framework--></div>
+  <div class="branch wide1"><!--to app--><a class="conn g-app" href="app/"><span class="say1"><small>SEE THE APP</small><b>First Out</b><span>The plant on iPhone, iPad, Mac and Watch.</span></span><i class="art" aria-hidden="true"></i></a><!--/to app--></div>
 </section>
 
-<section id="record" class="part" data-name="My record">
-  <h2>Proven on&nbsp;site.</h2>
-  <p class="lead">Since 2024 I have built and commissioned Ignition screens for oil and gas, from the first drawing to the client's&nbsp;signature.</p>
-  <dl class="count">
-    <div><dt>oil and gas sites</dt><dd data-n="6">6</dd></div>
-    <div><dt>critical defects after site acceptance</dt><dd data-n="0">0</dd></div>
-    <div><dt>Ignition certified</dt><dd>Core</dd></div>
-    <div><dt>led together with clients</dt><dd>FAT, SAT</dd></div>
-  </dl>
-  <ul class="can">
-    <li><h3>Screens</h3><p>Perspective screens and pop-ups, built from P&amp;IDs or from the HMI you have today.</p><svg class="eg mxt" viewBox="0 0 84 46" aria-hidden="true"></svg></li>
-    <li><h3>Tags</h3><p>Tag structures from Studio 5000 exports, built in bulk and not typed one by one.</p><code>[Midstream]A100_Inlet/PIT_1011/PV</code></li>
-    <li><h3>Connections</h3><p>OPC UA and MQTT. Flow meters from Totalflow and Emerson ROC through Autosol ACM, with the TLP maps taken over from CygNet.</p><code>ns=1;s=[CGP_PLC01]A100/PIT_1011/PV<br>Good</code></li>
-    <li><h3>Alarms</h3><p>Alarm sets to ISA&#8209;18.2, with priorities that follow your safety requirements.</p><span class="four" aria-hidden="true"></span></li>
-    <li><h3>Tests</h3><p>Point to point, factory and site acceptance. I follow a fault into the ladder logic and solve it live, with your team.</p><code>4, 8, 12, 16, 20 mA<br>Pass</code></li>
-  </ul>
-  <ol class="path">
-    <li><span>2024 to now</span><p>Ignition SCADA integrator, PLC and HMI engineer<small>Accenture</small></p></li>
-    <li><span>2018 to 2022</span><p>B.Tech, Electronics and Instrumentation Engineering<small>VR Siddhartha Engineering College</small></p></li>
-  </ol>
-</section>
-
-<section id="contact" class="part show" data-name="Shift handover">
+<section id="contact" class="part bye" data-name="Shift handover">
   <h2>Your shift is&nbsp;over.</h2>
   <p class="lead">Hand over to&nbsp;me.</p>
   <div class="hand"><header><b></b><span></span></header><ol></ol><footer></footer></div>
   <div class="act">
     <a class="pill" href="https://www.linkedin.com/in/saikirankilaru" rel="me noopener">Write on LinkedIn</a>
-    <a class="ghost" id="mail" href="#contact">Send the handover</a>
+    <a class="ghost" id="mail" href="#contact">Write an email</a>
   </div>
 </section>
 </main>
 
+<!--menu--><dialog id="menu" aria-label="Menu"><header><p><b>Sai Kiran Kilaru</b><span>Ignition Core certified SCADA engineer</span></p><button class="shut" type="button">Close</button></header><div class="cols"><div class="col"><p class="mhd">The plant</p><ul><li><a href="#running"><b>A gas plant, live</b><span>Open any instrument.</span></a></li><li><a href="#shutdown"><b>Shut it down</b><span>One push, eleven seconds.</span></a></li><li><a href="#before"><b>Old screen, new screen</b><span>Find the tank that is wrong.</span></a></li><li><a href="#record"><b>My record</b><span>Ignition Core certified, six sites.</span></a></li><li><a href="?tour"><b>The 30-second tour</b><span>Sit back and watch.</span></a></li><li><a href="#contact"><b>Contact</b><span>Hand over to me.</span></a></li></ul></div><div class="col"><p class="mhd">To play</p><ul><li><a href="route/"><b>From the well to the truck</b><span>Close a well and see who feels it.</span></a></li><li><a href="rooms/"><b>One plant, a hundred years</b><span>The same upset in five control rooms.</span></a></li><li><a href="daily/"><b>First Out Daily</b><span>Which alarm started it? A new puzzle every day.</span></a></li><li><a href="build/"><b>Build your own plant</b><span>Drag it together. It starts to run.</span></a></li></ul></div><div class="col"><p class="mhd">For your work</p><ul><li><a href="loud/"><b>How loud is your screen?</b><span>Drop in a screenshot and see it in gray.</span></a></li><li><a href="alarms/"><b>Alarm check</b><span>Drop in an Ignition tag export and get a report.</span></a></li><li><a href="tools/loop/"><b>Loop check sheet</b><span>4 to 20 mA with all points, ready to print.</span></a></li><li><a href="tools/bytes/"><b>Register decoder</b><span>Four bytes in, every word order out.</span></a></li><li><a href="tools/flow/"><b>Gas flow calculator</b><span>Orifice per AGA 3, gas per AGA 8.</span></a></li></ul></div><div class="col"><p class="mhd">Products</p><ul><li><a href="framework/"><b>Midstream Framework</b><span>The SCADA that checks itself.</span></a></li><li><a href="app/"><b>First Out</b><span>The plant on iPhone, iPad, Mac and Watch.</span></a></li></ul></div></div></dialog><!--/menu-->
 <footer>
+  <!--block--><div class="tblock" aria-hidden="true"><div class="tt"><small>TITLE</small><b>The first plant</b></div><div class="a"><small>DRAWN</small>S. K. KILARU</div><div><small>CHECKED</small>BY YOU</div><div><small>SCALE</small>NONE</div><div class="a z"><small>DWG NO.</small>SKK-001</div><div class="z"><small>SHEET</small>1 OF 12</div><div class="z"><small>REV</small>D, 30 DEC 26</div></div><!--/block-->
   <p>No cookies, no tracking. The plant on this page is a small simulation.</p>
   <p>Ignition is a trademark of Inductive Automation, which is not affiliated with this site.</p>
 </footer>
 
 <aside class="alarms" aria-label="Active alarms"></aside>
-<noscript><style>.cap,.hero h1 span{opacity:1!important;transform:none!important;position:static!important}.stage{height:auto!important}</style></noscript>
+<noscript><style>.cap,.hero h1 span{opacity:1!important;transform:none!important;position:static!important}.stage{height:auto!important}.stage,.xv,.go0,.strip,.versus,.bench,.wire,#change .act{display:none!important}#menu{display:block;position:static;height:auto}#menu .shut{display:none}.hold{min-height:0!important}</style></noscript>
 </body>
 </html>
