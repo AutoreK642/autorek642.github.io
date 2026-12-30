@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head><!--head-->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Modbus register decoder: every word order for floats and integers</title>
+<meta name="description" content="Type two Modbus registers and see every reading at once: float, integer, swapped words, swapped bytes. Finds the right order for a value you expect.">
+<link rel="canonical" href="https://autorek642.github.io/tools/bytes/">
+<meta name="theme-color" content="#000000"><meta name="color-scheme" content="dark"><meta name="format-detection" content="telephone=no">
+<meta property="og:type" content="website"><meta property="og:url" content="https://autorek642.github.io/tools/bytes/"><meta property="og:site_name" content="Sai Kiran Kilaru">
+<meta property="og:title" content="Register decoder"><meta property="og:description" content="Type two Modbus registers and see every reading at once: float, integer, swapped words, swapped bytes. Finds the right order for a value you expect."><meta property="og:image" content="https://autorek642.github.io/tools/bytes/preview.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="627"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="../../icon-180.png">
+<meta name="sheet" content="9 OF 12">
+<link rel="stylesheet" href="../../style.css?v=54c9c453"><link rel="stylesheet" href="../../sheet.css?v=0b11def1"><link rel="stylesheet" href="../../gallery.css?v=ecf7c03f"><link rel="stylesheet" href="../../kit/kit.css?v=6ff808d2">
+<script src="../../sheet.js?v=4a7d04cf" defer></script><script src="../../kit/kit.js?v=dd9cae4f" defer></script><script src="../../gallery.js?v=ee76d064" defer></script>
+<!--/head-->
+<link rel="stylesheet" href="../tools.css?v=e81f280b"><script src="bytes.js?v=6c801df8" defer></script>
+</head>
+<body>
+<!--bar-->
+<a class="skip" href="#main">Skip to the content</a>
+<header class="bar"><p class="where"><a class="me" href="../../">Sai Kiran Kilaru</a><span class="crumb">Register decoder</span></p><p></p><p class="right"><a class="talk rec" href="../../#record">Record</a><a class="talk" href="../../#contact">Contact</a><a class="talk menu" href="#menu">Menu</a></p></header>
+<dialog id="menu" aria-label="Menu"><header><p><b>Sai Kiran Kilaru</b><span>Ignition Core certified SCADA engineer</span></p><button class="shut" type="button">Close</button></header><div class="cols"><div class="col"><p class="mhd">The plant</p><ul><li><a href="../../#running"><b>A gas plant, live</b><span>Open any instrument.</span></a></li><li><a href="../../#shutdown"><b>Shut it down</b><span>One push, eleven seconds.</span></a></li><li><a href="../../#before"><b>Old screen, new screen</b><span>Find the tank that is wrong.</span></a></li><li><a href="../../#record"><b>My record</b><span>Ignition Core certified, six sites.</span></a></li><li><a href="../../?tour"><b>The 30-second tour</b><span>Sit back and watch.</span></a></li><li><a href="../../#contact"><b>Contact</b><span>Hand over to me.</span></a></li></ul></div><div class="col"><p class="mhd">To play</p><ul><li><a href="../../route/"><b>From the well to the truck</b><span>Close a well and see who feels it.</span></a></li><li><a href="../../rooms/"><b>One plant, a hundred years</b><span>The same upset in five control rooms.</span></a></li><li><a href="../../daily/"><b>First Out Daily</b><span>Which alarm started it? A new puzzle every day.</span></a></li><li><a href="../../build/"><b>Build your own plant</b><span>Drag it together. It starts to run.</span></a></li></ul></div><div class="col"><p class="mhd">For your work</p><ul><li><a href="../../loud/"><b>How loud is your screen?</b><span>Drop in a screenshot and see it in gray.</span></a></li><li><a href="../../alarms/"><b>Alarm check</b><span>Drop in an Ignition tag export and get a report.</span></a></li><li><a href="../../tools/loop/"><b>Loop check sheet</b><span>4 to 20 mA with all points, ready to print.</span></a></li><li><a href="../../tools/bytes/" aria-current="page"><b>Register decoder</b><span>Four bytes in, every word order out.</span></a></li><li><a href="../../tools/flow/"><b>Gas flow calculator</b><span>Orifice per AGA 3, gas per AGA 8.</span></a></li></ul></div><div class="col"><p class="mhd">Products</p><ul><li><a href="../../framework/"><b>Midstream Framework</b><span>The SCADA that checks itself.</span></a></li><li><a href="../../app/"><b>First Out</b><span>The plant on iPhone, iPad, Mac and Watch.</span></a></li></ul></div></div></dialog>
+<noscript><p style="padding:120px 24px 0;text-align:center">This page is drawn by your browser. Please switch on JavaScript.</p><style>#menu{display:block;position:static;height:auto}#menu .shut{display:none}</style></noscript>
+<!--/bar-->
+<main id="main">
+<section class="top"><h1>Which way&nbsp;round?</h1><p class="lead">Two registers in, every reading out. If you know roughly what the value should be, the right order is&nbsp;marked.</p></section>
+<section class="wide desk one"><div>
+  <div class="fields"><label>The registers, as you read them<span class="in"><input id="reg" value="0000 4291" spellcheck="false" autocapitalize="characters" autocomplete="off" class="mono"></span></label><label>Roughly expected (optional)<span class="in"><input id="want" inputmode="decimal" placeholder="for example 72" autocomplete="off"></span></label></div>
+  <div class="row" style="margin-top:16px" role="radiogroup" aria-label="How the registers are written"><button class="chip" role="radio" data-b="16">Hexadecimal</button><button class="chip" role="radio" data-b="10">Decimal</button></div>
+  <div class="bytes" aria-hidden="true"></div><p class="note" id="said" role="status" style="margin:0 0 8px"></p>
+  <div class="scroll"><table><thead><tr><th>Order</th><th>Float</th><th>Signed</th><th>Unsigned</th><th></th></tr></thead><tbody id="out"></tbody></table></div>
+  <h2 style="margin-top:64px">The other way: from a value to the registers</h2>
+  <div class="fields"><label>Value<span class="in"><input id="val" inputmode="decimal" value="72.5" autocomplete="off"></span></label><label>Kind<span class="in"><select id="kind"><option value="f">Float, 32 bit</option><option value="i">Whole number, 32 bit</option></select></span></label></div>
+  <div class="scroll" style="margin-top:18px"><table><thead><tr><th>Order</th><th>First register</th><th>Second register</th><th>Decimal</th></tr></thead><tbody id="back"></tbody></table></div>
+</div></section>
+<!--on-->
+<nav class="more" aria-label="Back to the plant"><div class="branch"><a class="conn g-record" href="../../#record"><span class="say1"><small>BACK TO THE PLANT</small><b>Proven on site.</b><span>Ignition Core certified, six sites.</span></span><i class="art" aria-hidden="true"></i></a></div></nav>
+<!--/on-->
+<section class="text">
+  <h2>Why this happens</h2>
+  <p>A Modbus register holds two bytes. A measured value needs four, so it takes two registers. The Modbus standard says which byte comes first inside a register, but not which register comes first. Every manufacturer decided that for itself.</p>
+  <p>So the same four bytes can mean 72.5 or something like 0.0000000000000000000000000001. When a value looks like nonsense, the order is the first thing to try.</p>
+  <h2>The names</h2>
+  <ul><li><b>ABCD:</b> the big end first, as the numbers are written</li><li><b>CDAB:</b> registers swapped. Very common</li><li><b>BADC:</b> the two bytes inside each register swapped</li><li><b>DCBA:</b> everything the other way round</li></ul>
+  <p>Some flow computers send all 32 bits as <b>one</b> register (Enron or Daniel style). Then the address counts differently, but the bytes read the same way.</p>
+</section>
+</main>
+<!--foot-->
+<footer><div class="tblock" aria-hidden="true"><div class="tt"><small>TITLE</small><b>Register decoder</b></div><div class="a"><small>DRAWN</small>S. K. KILARU</div><div><small>CHECKED</small>BY YOU</div><div><small>SCALE</small>NONE</div><div class="a z"><small>DWG NO.</small>SKK-009</div><div class="z"><small>SHEET</small>9 OF 12</div><div class="z"><small>REV</small>D, 30 DEC 26</div></div><p>No cookies, no tracking, no uploads. Everything on this page is worked out on your own device.</p><p>Ignition is a trademark of Inductive Automation, which is not affiliated with this site.</p></footer>
+<!--/foot-->
+</body>
+</html>
