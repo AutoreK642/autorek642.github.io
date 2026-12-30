@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head><!--head-->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>How loud is your screen? An HMI screenshot against ISA-101</title>
+<meta name="description" content="Drop in a screenshot of any HMI or SCADA screen. See how much of it is colorful while nothing is wrong, and the same screen in gray. Nothing is uploaded.">
+<link rel="canonical" href="https://autorek642.github.io/loud/">
+<meta name="theme-color" content="#000000"><meta name="color-scheme" content="dark"><meta name="format-detection" content="telephone=no">
+<meta property="og:type" content="website"><meta property="og:url" content="https://autorek642.github.io/loud/"><meta property="og:site_name" content="Sai Kiran Kilaru">
+<meta property="og:title" content="How loud is your screen?"><meta property="og:description" content="Drop in a screenshot of any HMI or SCADA screen. See how much of it is colorful while nothing is wrong, and the same screen in gray. Nothing is uploaded."><meta property="og:image" content="https://autorek642.github.io/loud/preview.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="627"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="../icon-180.png">
+<meta name="sheet" content="6 OF 12">
+<link rel="stylesheet" href="../style.css?v=54c9c453"><link rel="stylesheet" href="../sheet.css?v=0b11def1"><link rel="stylesheet" href="../gallery.css?v=ecf7c03f"><link rel="stylesheet" href="../kit/kit.css?v=6ff808d2">
+<script src="../sheet.js?v=4a7d04cf" defer></script><script src="../kit/kit.js?v=dd9cae4f" defer></script><script src="../gallery.js?v=ee76d064" defer></script>
+<!--/head-->
+<link rel="stylesheet" href="loud.css?v=93352b10"><script src="examples.js?v=ccea525e" defer></script><script src="loud.js?v=28da3ed0" defer></script>
+</head>
+<body>
+<!--bar-->
+<a class="skip" href="#main">Skip to the content</a>
+<header class="bar"><p class="where"><a class="me" href="../">Sai Kiran Kilaru</a><span class="crumb">How loud is your screen?</span></p><p></p><p class="right"><a class="talk rec" href="../#record">Record</a><a class="talk" href="../#contact">Contact</a><a class="talk menu" href="#menu">Menu</a></p></header>
+<dialog id="menu" aria-label="Menu"><header><p><b>Sai Kiran Kilaru</b><span>Ignition Core certified SCADA engineer</span></p><button class="shut" type="button">Close</button></header><div class="cols"><div class="col"><p class="mhd">The plant</p><ul><li><a href="../#running"><b>A gas plant, live</b><span>Open any instrument.</span></a></li><li><a href="../#shutdown"><b>Shut it down</b><span>One push, eleven seconds.</span></a></li><li><a href="../#before"><b>Old screen, new screen</b><span>Find the tank that is wrong.</span></a></li><li><a href="../#record"><b>My record</b><span>Ignition Core certified, six sites.</span></a></li><li><a href="../?tour"><b>The 30-second tour</b><span>Sit back and watch.</span></a></li><li><a href="../#contact"><b>Contact</b><span>Hand over to me.</span></a></li></ul></div><div class="col"><p class="mhd">To play</p><ul><li><a href="../route/"><b>From the well to the truck</b><span>Close a well and see who feels it.</span></a></li><li><a href="../rooms/"><b>One plant, a hundred years</b><span>The same upset in five control rooms.</span></a></li><li><a href="../daily/"><b>First Out Daily</b><span>Which alarm started it? A new puzzle every day.</span></a></li><li><a href="../build/"><b>Build your own plant</b><span>Drag it together. It starts to run.</span></a></li></ul></div><div class="col"><p class="mhd">For your work</p><ul><li><a href="../loud/" aria-current="page"><b>How loud is your screen?</b><span>Drop in a screenshot and see it in gray.</span></a></li><li><a href="../alarms/"><b>Alarm check</b><span>Drop in an Ignition tag export and get a report.</span></a></li><li><a href="../tools/loop/"><b>Loop check sheet</b><span>4 to 20 mA with all points, ready to print.</span></a></li><li><a href="../tools/bytes/"><b>Register decoder</b><span>Four bytes in, every word order out.</span></a></li><li><a href="../tools/flow/"><b>Gas flow calculator</b><span>Orifice per AGA 3, gas per AGA 8.</span></a></li></ul></div><div class="col"><p class="mhd">Products</p><ul><li><a href="../framework/"><b>Midstream Framework</b><span>The SCADA that checks itself.</span></a></li><li><a href="../app/"><b>First Out</b><span>The plant on iPhone, iPad, Mac and Watch.</span></a></li></ul></div></div></dialog>
+<noscript><p style="padding:120px 24px 0;text-align:center">This page is drawn by your browser. Please switch on JavaScript.</p><style>#menu{display:block;position:static;height:auto}#menu .shut{display:none}</style></noscript>
+<!--/bar-->
+<main id="main">
+<section class="top"><h1>How loud is your&nbsp;screen?</h1><p class="lead">Drop in a picture of a control screen. See how much of it shouts while nothing is&nbsp;wrong.</p></section>
+<section class="wide" id="start">
+  <div class="drop"><input type="file" id="pic" accept="image/*"><label class="pill" for="pic">Choose a picture</label><p>Or drop it here, or paste it. The picture never leaves your&nbsp;device.</p></div>
+  <div class="eg3" aria-label="Examples"></div>
+</section>
+<section class="wide" id="result" hidden>
+  <div class="seen"><div class="cmp"><canvas class="now"></canvas><canvas class="then" aria-hidden="true"></canvas><div class="spots" aria-hidden="true"></div><i class="edge" aria-hidden="true"></i><input type="range" min="0" max="100" step="0.1" value="50" aria-label="Line between the screen as it is and the same screen in gray"></div><p class="sides" aria-hidden="true"><span>Today</span><span>Calm</span></p></div>
+  <div class="verdict" role="status"><p class="big"><span class="pct">0</span>%</p><div><h2></h2><p class="lead"></p></div></div>
+  <div class="which"><p class="note">Which colors mean an alarm on this screen? They keep their color.</p><div class="row fam"></div></div>
+  <ol class="first"></ol>
+  <div class="act"><button class="pill" id="save">Save the comparison</button><button class="ghost" id="again">Another picture</button></div>
+  <p class="note keep">Company screens can be confidential. Only share the picture if you are allowed&nbsp;to.</p>
+</section>
+<section class="say"><h2>I rebuild screens like&nbsp;this.</h2><p class="lead">From your old HMI or from the P&amp;ID, in Ignition Perspective. Same plant, same tags, and the operator finds the problem in a&nbsp;second.</p><div class="act"><a class="pill" href="../#contact">Talk to me</a></div></section>
+<!--on-->
+<nav class="more" aria-label="Back to the plant"><div class="branch"><a class="conn g-loud" href="../#before"><span class="say1"><small>BACK TO THE PLANT</small><b>You know this screen.</b><span>One tank is wrong. Find it.</span></span><i class="art" aria-hidden="true"></i></a></div></nav>
+<!--/on-->
+<section class="text">
+  <h2>What is counted</h2>
+  <p>Every point of the picture that is clearly colorful counts, no matter which color. A gray or slightly tinted background does not. The numbered rings show where strong color stands out most from its surroundings. That is where the eye tends to go first.</p>
+  <p>The calm version keeps only the colors that you mark as alarms. Everything else turns gray, and large bright areas step back a little.</p>
+  <h2>What is behind it</h2>
+  <p>ANSI/ISA-101 is the standard for operator screens. Its idea of color: use it for what needs attention, and use it sparingly. The standard names no percentage, and neither does this page. The number only helps to compare two screens.</p>
+  <p>A real redesign is more than taking the color out. It asks which values an operator needs at all, shows them with their limits, and puts what belongs together side by side.</p>
+</section>
+</main>
+<!--foot-->
+<footer><div class="tblock" aria-hidden="true"><div class="tt"><small>TITLE</small><b>How loud is your screen?</b></div><div class="a"><small>DRAWN</small>S. K. KILARU</div><div><small>CHECKED</small>BY YOU</div><div><small>SCALE</small>NONE</div><div class="a z"><small>DWG NO.</small>SKK-006</div><div class="z"><small>SHEET</small>6 OF 12</div><div class="z"><small>REV</small>D, 30 DEC 26</div></div><p>No cookies, no tracking, no uploads. Everything on this page is worked out on your own device.</p><p>Ignition is a trademark of Inductive Automation, which is not affiliated with this site.</p></footer>
+<!--/foot-->
+</body>
+</html>
