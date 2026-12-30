@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head><!--head-->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>First Out Daily: the alarm puzzle for control room people</title>
+<meta name="description" content="Every day a new alarm list. Find the alarm that started it all in five tries. Free, no sign-up.">
+<link rel="canonical" href="https://autorek642.github.io/daily/">
+<meta name="theme-color" content="#000000"><meta name="color-scheme" content="dark"><meta name="format-detection" content="telephone=no">
+<meta property="og:type" content="website"><meta property="og:url" content="https://autorek642.github.io/daily/"><meta property="og:site_name" content="Sai Kiran Kilaru">
+<meta property="og:title" content="First Out Daily"><meta property="og:description" content="Every day a new alarm list. Find the alarm that started it all in five tries. Free, no sign-up."><meta property="og:image" content="https://autorek642.github.io/daily/preview.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="627"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="../icon-180.png">
+<meta name="sheet" content="4 OF 12">
+<link rel="stylesheet" href="../style.css?v=54c9c453"><link rel="stylesheet" href="../sheet.css?v=0b11def1"><link rel="stylesheet" href="../gallery.css?v=ecf7c03f"><link rel="stylesheet" href="../kit/kit.css?v=6ff808d2">
+<script src="../sheet.js?v=4a7d04cf" defer></script><script src="../kit/kit.js?v=dd9cae4f" defer></script><script src="../gallery.js?v=ee76d064" defer></script>
+<!--/head-->
+<link rel="stylesheet" href="daily.css?v=259ceab0"><script src="plant.js?v=ea0ad865" defer></script><script src="daily.js?v=f89bc352" defer></script>
+</head>
+<body>
+<!--bar-->
+<a class="skip" href="#main">Skip to the content</a>
+<header class="bar"><p class="where"><a class="me" href="../">Sai Kiran Kilaru</a><span class="crumb">First Out Daily</span></p><p></p><p class="right"><a class="talk rec" href="../#record">Record</a><a class="talk" href="../#contact">Contact</a><a class="talk menu" href="#menu">Menu</a></p></header>
+<dialog id="menu" aria-label="Menu"><header><p><b>Sai Kiran Kilaru</b><span>Ignition Core certified SCADA engineer</span></p><button class="shut" type="button">Close</button></header><div class="cols"><div class="col"><p class="mhd">The plant</p><ul><li><a href="../#running"><b>A gas plant, live</b><span>Open any instrument.</span></a></li><li><a href="../#shutdown"><b>Shut it down</b><span>One push, eleven seconds.</span></a></li><li><a href="../#before"><b>Old screen, new screen</b><span>Find the tank that is wrong.</span></a></li><li><a href="../#record"><b>My record</b><span>Ignition Core certified, six sites.</span></a></li><li><a href="../?tour"><b>The 30-second tour</b><span>Sit back and watch.</span></a></li><li><a href="../#contact"><b>Contact</b><span>Hand over to me.</span></a></li></ul></div><div class="col"><p class="mhd">To play</p><ul><li><a href="../route/"><b>From the well to the truck</b><span>Close a well and see who feels it.</span></a></li><li><a href="../rooms/"><b>One plant, a hundred years</b><span>The same upset in five control rooms.</span></a></li><li><a href="../daily/" aria-current="page"><b>First Out Daily</b><span>Which alarm started it? A new puzzle every day.</span></a></li><li><a href="../build/"><b>Build your own plant</b><span>Drag it together. It starts to run.</span></a></li></ul></div><div class="col"><p class="mhd">For your work</p><ul><li><a href="../loud/"><b>How loud is your screen?</b><span>Drop in a screenshot and see it in gray.</span></a></li><li><a href="../alarms/"><b>Alarm check</b><span>Drop in an Ignition tag export and get a report.</span></a></li><li><a href="../tools/loop/"><b>Loop check sheet</b><span>4 to 20 mA with all points, ready to print.</span></a></li><li><a href="../tools/bytes/"><b>Register decoder</b><span>Four bytes in, every word order out.</span></a></li><li><a href="../tools/flow/"><b>Gas flow calculator</b><span>Orifice per AGA 3, gas per AGA 8.</span></a></li></ul></div><div class="col"><p class="mhd">Products</p><ul><li><a href="../framework/"><b>Midstream Framework</b><span>The SCADA that checks itself.</span></a></li><li><a href="../app/"><b>First Out</b><span>The plant on iPhone, iPad, Mac and Watch.</span></a></li></ul></div></div></dialog>
+<noscript><p style="padding:120px 24px 0;text-align:center">This page is drawn by your browser. Please switch on JavaScript.</p><style>#menu{display:block;position:static;height:auto}#menu .shut{display:none}</style></noscript>
+<!--/bar-->
+<main id="main">
+<section class="top"><p class="no"></p><h1>Which one came&nbsp;first?</h1><p class="lead">All of these alarms arrived within seconds. One of them started it, the others followed. Five&nbsp;tries.</p></section>
+<section class="wide game"><ol class="alarms2"></ol><div class="tries" aria-hidden="true"></div><p class="note said" role="status"></p>
+  <div class="fin" hidden><h2></h2><ol class="chain"></ol><dl class="stats"></dl><div class="act"><button class="pill" id="tell">Share</button><button class="ghost" id="older">Play an older one</button></div><p class="note next"></p></div></section>
+<!--on-->
+<nav class="more" aria-label="Back to the plant"><div class="branch"><a class="conn g-esd" href="../#shutdown"><span class="say1"><small>BACK TO THE PLANT</small><b>Go on. Shut it down.</b><span>Lift the cover and push.</span></span><i class="art" aria-hidden="true"></i></a></div></nav>
+<!--/on-->
+<section class="text">
+  <h2>How to play</h2>
+  <ul><li>Tap the alarm that you think came first</li><li>If not, the sign tells you how far off you are: <b>△</b> one step after the start, <b>▽</b> two steps, <b>○</b> three or more</li><li><b>□</b> means found</li></ul>
+  <p>Read the list as an operator does: which of these can explain all the others? A stopped pump can cause a high level. A high level does not stop the pump, unless somebody built it that way.</p>
+  <h2>Why this matters</h2>
+  <p>After a shutdown the alarm list is full, and the reason is somewhere in it. Good systems mark the first one, the <b>first out</b>. That is also the name of my app: it shows which alarm came first and leads you to the place in the plant.</p>
+  <p>The plant behind the puzzle is invented and simplified. A new puzzle comes at midnight, your time. Your results stay on this device.</p>
+</section>
+</main>
+<!--foot-->
+<footer><div class="tblock" aria-hidden="true"><div class="tt"><small>TITLE</small><b>First Out Daily</b></div><div class="a"><small>DRAWN</small>S. K. KILARU</div><div><small>CHECKED</small>BY YOU</div><div><small>SCALE</small>NONE</div><div class="a z"><small>DWG NO.</small>SKK-004</div><div class="z"><small>SHEET</small>4 OF 12</div><div class="z"><small>REV</small>D, 30 DEC 26</div></div><p>No cookies, no tracking, no uploads. Everything on this page is worked out on your own device.</p><p>Ignition is a trademark of Inductive Automation, which is not affiliated with this site.</p></footer>
+<!--/foot-->
+</body>
+</html>
